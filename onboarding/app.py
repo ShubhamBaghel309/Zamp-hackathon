@@ -48,7 +48,7 @@ def model_key():
 
 
 def extraction_version():
-    return f"labels-v1:{os.getenv('GEMINI_MODEL', 'gemini-3.1-flash-lite') if model_key() else 'local'}"
+    return f"labels-v2:{os.getenv('GEMINI_MODEL', 'gemini-3.1-flash-lite')}" if model_key() else "labels-v1:local"
 
 
 def session(review_session: Annotated[str | None, Cookie()] = None):

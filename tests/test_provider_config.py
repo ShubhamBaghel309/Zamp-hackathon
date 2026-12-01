@@ -22,6 +22,7 @@ class GeminiRequestTests(unittest.TestCase):
             self.assertEqual(body["generationConfig"]["responseMimeType"], "application/json")
             schema = body["generationConfig"]["responseJsonSchema"]
             self.assertFalse(schema["$defs"]["ProposedFact"]["additionalProperties"])
+            self.assertIn("gstin: gstin, gst registration number", body["contents"][0]["parts"][0]["text"])
             attachment = body["contents"][0]["parts"][1]["inlineData"]
             self.assertEqual(attachment.get("mimeType", attachment.get("mime_type")), "application/pdf")
             result = {"facts": [{

@@ -63,7 +63,8 @@ def gemini_proposal(data: bytes, kind: str, api_key: str) -> Proposal:
             model=os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"),
             contents=[prompt, types.Part.from_bytes(data=data, mime_type="application/pdf")],
             config=types.GenerateContentConfig(
-                response_mime_type="application/json", response_schema=Proposal,
+                response_mime_type="application/json",
+                response_json_schema=Proposal.model_json_schema(),
             ),
         )
     return Proposal.model_validate_json(response.text or "")

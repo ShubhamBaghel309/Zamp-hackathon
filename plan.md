@@ -17,12 +17,12 @@ Build a vendor review desk for Zamp's PS-2 case study. A reviewer opens one URL,
 | Document AI | Gemini for extraction, PyMuPDF for page text and word positions. Preserve the original document, the proposed value, and its evidence. |
 | Frontend | React and Vite. Reuse the navigation, filters, and table from [Sat Naing's Shadcn Admin](https://github.com/satnaing/shadcn-admin). Retain the [MIT notice](https://github.com/satnaing/shadcn-admin/blob/main/LICENSE) with reused code. Build the evidence and correction screens for this workflow. |
 | Persistence | Supabase Postgres for cases, the synthetic registry, versions, events, and decisions. Private Supabase Storage for documents. |
-| Deployment | One Hugging Face Docker Space serving the React build and FastAPI API. Keep credentials server-side and completed runs in Supabase. |
+| Deployment | One Render Free Docker web service serving the React build and FastAPI API. Keep credentials server-side and completed runs in Supabase. |
 | Design | Draw on [Zamp's](https://www.zamp.ai/) restrained typography and generous whitespace. Use a warm ivory workspace (#F7F6F2), white documents, ink text (#20231F), muted green approvals (#286549), and dark amber findings (#855612). Pair color with text. Use Instrument Sans for the interface and IBM Plex Mono for identifiers and timestamps. |
 
 ## Part 1 — Complete the core workflow
 
-Work through each step independently. Use the preceding step's verified outputs as fixtures. Check access to Gemini, Supabase, and Hugging Face within the first hour while the core engine can still be developed offline.
+Work through each step independently. Use the preceding step's verified outputs as fixtures. Check access to Gemini, Supabase, and the deployment host while the core engine can still be developed offline.
 
 ### 1. Define acceptance cases and build the Python decision engine
 
@@ -77,7 +77,7 @@ Work through each step independently. Use the preceding step's verified outputs 
 
 ### 5. Deploy and verify the public submission
 
-1. Serve the React build and FastAPI from the same Docker Space. Configure secrets on the server. Confirm the deployed application can reach the database, storage, and model provider.
+1. Serve the React build and FastAPI from the same Docker service. Configure secrets on the server. Confirm the deployed application can reach the database, storage, and model provider.
 2. From a fresh browser, run the happy path and all four edge cases. Use a fresh PDF as well as the sample button. Check that restarting the app preserves completed runs.
 3. Exercise a technical failure and retry. Confirm the UI recovers without recording an erroneous vendor rejection or a duplicate run.
 4. Record actual results for extraction, evidence verification, decisions, and next-owner display. Trace any failure to its layer and rerun the affected acceptance case after fixing it.
